@@ -1,0 +1,63 @@
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+/* --- Chat Messages --- */
+.message {
+    display: flex;
+    max-width: 80%;
+    animation: fade-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.message p {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+}
+
+.message.user {
+    align-self: flex-end;
+}
+
+.message.user p {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.message.bot {
+    align-self: flex-start;
+}
+
+.message.bot p {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px 18px 18px 4px;
+    color: #f8fafc;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#typing-indicator p {
+    color: #a1a1aa;
+    font-style: italic;
+    animation: typing-pulse 1.5s infinite;
+}
+
+@keyframes typing-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}

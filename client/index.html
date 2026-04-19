@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCrypto - Professional Crypto AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans selection:bg-blue-500/30 selection:text-blue-200 text-slate-300">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center gap-2 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+              <i data-lucide="bitcoin" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 tracking-tight">
+              NexaCrypto
+            </span>
+          </div>
+          
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#" class="text-slate-300 hover:text-white transition-colors">Pasar</a>
+            <a href="#" class="text-slate-300 hover:text-white transition-colors">Produk</a>
+            <a href="#" class="text-slate-300 hover:text-white transition-colors">Institusi</a>
+            <a href="#" class="text-slate-300 hover:text-white transition-colors">Tentang Kami</a>
+          </div>
+
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="text-slate-300 hover:text-white font-medium transition-colors">
+              Masuk
+            </button>
+            <button class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+              Daftar Sekarang
+            </button>
+          </div>
+
+          <div class="md:hidden flex items-center">
+            <button id="menu-toggle" class="text-slate-300 hover:text-white">
+              <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-4">
+        <a href="#" class="block text-slate-300 hover:text-white py-2">Pasar</a>
+        <a href="#" class="block text-slate-300 hover:text-white py-2">Produk</a>
+        <a href="#" class="block text-slate-300 hover:text-white py-2">Institusi</a>
+        <a href="#" class="block text-slate-300 hover:text-white py-2">Tentang Kami</a>
+        <div class="flex flex-col space-y-3 pt-4 border-t border-white/10">
+          <button class="w-full text-slate-300 hover:text-white font-medium py-2">Masuk</button>
+          <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-medium">Daftar Sekarang</button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] -z-10"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-sm font-medium text-slate-300">NexaCrypto Pro 2.0 Telah Rilis</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">
+                        <span class="text-white">Masa Depan </span>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">
+                            Keuangan Digital
+                        </span>
+                        <br /> Ada di Genggaman Anda
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        Platform pertukaran aset kripto paling aman, cepat, dan transparan yang dirancang khusus untuk trader profesional dan institusi.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <button id="start-chat-btn" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)] flex items-center justify-center gap-2">
+                            Mulai Trading Sekarang <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <button class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 backdrop-blur-sm">
+                            <i data-lucide="wallet" class="w-5 h-5 text-slate-300"></i> Hubungkan Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Integrated Chat Widget (Replaces Dashboard Mockup) -->
+                <div class="mt-20 relative mx-auto max-w-4xl" id="chat-container">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent z-10 pointer-events-none"></div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur-md shadow-2xl overflow-hidden transform transition-transform duration-500 flex flex-col h-[600px]">
+                        
+                        <div class="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-slate-950/50">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="ml-4 text-sm font-medium text-slate-400">Nexa AI Terminal</span>
+                        </div>
+                        
+                        <div id="chat-box" class="flex-grow p-6 overflow-y-auto flex flex-col gap-4">
+                            <div class="message bot">
+                                <p>Halo! Saya adalah Asisten AI NexaCrypto. Cryptocurrency atau tren pasar apa yang ingin Anda analisis hari ini?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-slate-950/80 border-t border-white/5 relative z-20">
+                            <form id="chat-form" class="flex gap-3">
+                                <input type="text" id="user-input" placeholder="Misal: Bagaimana analisis teknikal BTC/USDT saat ini?" autocomplete="off" class="flex-grow bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all">
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-5 py-3 flex items-center justify-center transition-colors">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Ticker -->
+        <div class="w-full bg-slate-900/50 border-y border-white/5 py-4 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-4 sm:gap-8" id="market-ticker">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="py-24 bg-slate-950 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Infrastruktur Kelas Dunia</h2>
+                    <p class="text-slate-400 text-lg">Didesain dari awal untuk mengatasi kompleksitas pasar crypto modern. Kami menyediakan alat yang Anda butuhkan untuk mendominasi pasar.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Keamanan Tingkat Militer</h3>
+                        <p class="text-slate-400 leading-relaxed">Aset Anda dilindungi oleh enkripsi end-to-end mutakhir dan penyimpanan cold-wallet multi-signature.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="zap" class="w-8 h-8 text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Eksekusi Secepat Kilat</h3>
+                        <p class="text-slate-400 leading-relaxed">Mesin pencocokan berkinerja tinggi kami memproses hingga 1 juta transaksi per detik tanpa lag.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Analitik Canggih</h3>
+                        <p class="text-slate-400 leading-relaxed">Akses grafik real-time, indikator teknikal, dan data on-chain untuk keputusan trading yang lebih baik.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="globe" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Akses Pasar Global</h3>
+                        <p class="text-slate-400 leading-relaxed">Trading ratusan aset kripto dari seluruh dunia dengan likuiditas mendalam di setiap pair.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-8 h-8 text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Trading API & Bot</h3>
+                        <p class="text-slate-400 leading-relaxed">Integrasikan strategi algoritmik Anda dengan API kami yang tangguh dan terdokumentasi dengan baik.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+                        <div class="w-14 h-14 rounded-xl bg-slate-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="lock" class="w-8 h-8 text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Regulasi & Kepatuhan</h3>
+                        <p class="text-slate-400 leading-relaxed">Beroperasi dengan lisensi penuh dan mematuhi standar keamanan finansial global (KYC/AML).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-20 border-y border-white/5 bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div><div class="text-4xl md:text-5xl font-bold text-white mb-2">$50M+</div><div class="text-slate-400 font-medium">Volume Harian</div></div>
+                    <div><div class="text-4xl md:text-5xl font-bold text-white mb-2">2M+</div><div class="text-slate-400 font-medium">Pengguna Aktif</div></div>
+                    <div><div class="text-4xl md:text-5xl font-bold text-white mb-2"><1ms</div><div class="text-slate-400 font-medium">Latensi Transaksi</div></div>
+                    <div><div class="text-4xl md:text-5xl font-bold text-white mb-2">150+</div><div class="text-slate-400 font-medium">Negara Didukung</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950 to-blue-950/20 -z-10"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold text-white mb-8">Siap Membangun Portofolio Anda?</h2>
+                <p class="text-xl text-slate-400 mb-10">Bergabunglah dengan jutaan trader di seluruh dunia yang mempercayai NexaCrypto untuk perjalanan finansial mereka.</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Masukkan email Anda" class="w-full px-6 py-4 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors" />
+                    <button class="w-full sm:w-auto whitespace-nowrap bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-bold transition-colors">Mulai Gratis</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                            <i data-lucide="bitcoin" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-tight">NexaCrypto</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Platform pertukaran aset kripto terdepan yang memadukan keamanan inovatif dengan antarmuka yang ramah pengguna.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Produk</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Spot Trading</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Margin Trading</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Crypto API</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Nexa Earn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Perusahaan</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Keamanan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Dukungan</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Pusat Bantuan</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Tiket Support</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Biaya Trading</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Aturan API</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">© 2024 NexaCrypto. Hak Cipta Dilindungi.</p>
+                <div class="flex gap-4 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
