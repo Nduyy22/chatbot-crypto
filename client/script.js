@@ -30,13 +30,22 @@ let marketData = [
 ];
 const tickerContainer = document.getElementById('market-ticker');
 
+function formatPrice(price) {
+  return price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatChange(change) {
+  const sign = change >= 0 ? '+' : '';
+  return `${sign}${change.toFixed(2)}%`;
+}
+
 function renderTicker() {
   if (!tickerContainer) return;
   tickerContainer.innerHTML = marketData.map(coin => `
     <div class="flex items-center space-x-3 bg-white/5 px-4 py-2 rounded-lg backdrop-blur-sm">
       <span class="font-semibold text-slate-200">${coin.symbol}</span>
-      <span class="text-slate-400">$${coin.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
-      <span class="text-sm font-medium ${coin.change >= 0 ? 'text-green-400' : 'text-red-400'}">${coin.change >= 0 ? '+' : ''}${coin.change.toFixed(2)}%</span>
+      <span class="text-slate-400">$${formatPrice(coin.price)}</span>
+      <span class="text-sm font-medium ${coin.change >= 0 ? 'text-green-400' : 'text-red-400'}">${formatChange(coin.change)}</span>
     </div>
   `).join('');
 }
@@ -54,6 +63,10 @@ const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
 
 let conversation = [];
+
+function scrollToBottom() {
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -79,21 +92,18 @@ form.addEventListener('submit', async function (e) {
       body: JSON.stringify({ conversation })
     });
 
-    // Sembunyikan indikator mengetik setelah mendapat respons
     hideTypingIndicator();
 
     const data = await response.json();
 
     if (response.ok) {
       appendMessage('bot', data.result);
-      // Simpan balasan bot ke riwayat percakapan agar model memiliki konteks
       conversation.push({ role: 'model', text: data.result });
     } else {
       appendMessage('bot', `Error: ${data.message}`);
     }
   } catch (error) {
     appendMessage('bot', 'Failed to connect to the server.');
-    // Pastikan indikator disembunyikan jika terjadi error
     hideTypingIndicator();
     console.error(error);
   }
@@ -103,17 +113,15 @@ function appendMessage(sender, text) {
   const msg = document.createElement('div');
   msg.classList.add('message', sender);
 
-  // Bungkus teks dalam elemen <p> untuk styling yang lebih baik
   const p = document.createElement('p');
   p.textContent = text;
   msg.appendChild(p);
 
   chatBox.appendChild(msg);
-  chatBox.scrollTop = chatBox.scrollHeight;
+  scrollToBottom();
 }
 
 function showTypingIndicator() {
-  // Cek jika indikator sudah ada, jangan tambahkan lagi
   if (document.getElementById('typing-indicator')) return;
 
   const typingDiv = document.createElement('div');
@@ -121,7 +129,7 @@ function showTypingIndicator() {
   typingDiv.classList.add('message', 'bot');
   typingDiv.innerHTML = `<p>Bot is typing...</p>`;
   chatBox.appendChild(typingDiv);
-  chatBox.scrollTop = chatBox.scrollHeight;
+  scrollToBottom();
 }
 
 function hideTypingIndicator() {
