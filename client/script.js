@@ -71,7 +71,10 @@ form.addEventListener('submit', async function (e) {
   showTypingIndicator();
 
   try {
-    const response = await fetch('http://localhost:3005/api/chat', {
+    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'http://localhost:3005'
+      : '';
+    const response = await fetch(`${API_BASE}/api/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
