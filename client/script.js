@@ -53,53 +53,68 @@ const form = document.getElementById('chat-form');
 const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
 
+if (!form || !input || !chatBox) {
+  console.error('Chat elements not found: missing #chat-form, #user-input, or #chat-box');
+}
+
 let conversation = [];
 
-form.addEventListener('submit', async function (e) {
-  e.preventDefault();
+if (form && input && chatBox) {
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
 
-  const userMessage = input.value.trim();
-  if (!userMessage) return;
+    const userMessage = input.value.trim();
+    if (!userMessage) return;
 
-  appendMessage('user', userMessage);
-  input.value = '';
+    appendMessage('user', userMessage);
+    input.value = '';
 
-  // Tambahkan pesan user ke riwayat
-  conversation.push({ role: 'user', text: userMessage });
+    // Tambahkan pesan user ke riwayat
+    conversation.push({ role: 'user', text: userMessage });
 
-  // Tampilkan indikator mengetik
-  showTypingIndicator();
+    // Tampilkan indikator mengetik
+    showTypingIndicator();
 
-  try {
-    const response = await fetch('http://localhost:3005/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ conversation })
-    });
+    try {
+      const response = await fetch('http://localhost:3005/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ conversation })
+      });
 
-    // Sembunyikan indikator mengetik setelah mendapat respons
-    hideTypingIndicator();
+      hideTypingIndicator();
 
-    const data = await response.json();
+      let data;
+      try {
+        data = await response.json();
+      } catch (parseError) {
+        console.error('Failed to parse server response:', parseError);
+        appendMessage('bot', 'Error: Received an invalid response from the server.');
+        conversation.pop();
+        return;
+      }
 
-    if (response.ok) {
-      appendMessage('bot', data.result);
-      // Simpan balasan bot ke riwayat percakapan agar model memiliki konteks
-      conversation.push({ role: 'model', text: data.result });
-    } else {
-      appendMessage('bot', `Error: ${data.message}`);
+      if (response.ok) {
+        appendMessage('bot', data.result);
+        conversation.push({ role: 'model', text: data.result });
+      } else {
+        const serverMsg = data.message || `Server error (${response.status})`;
+        appendMessage('bot', `Error: ${serverMsg}`);
+        conversation.pop();
+      }
+    } catch (error) {
+      hideTypingIndicator();
+      console.error('Network error:', error);
+      appendMessage('bot', 'Could not reach the server. Please check your connection and try again.');
+      conversation.pop();
     }
-  } catch (error) {
-    appendMessage('bot', 'Failed to connect to the server.');
-    // Pastikan indikator disembunyikan jika terjadi error
-    hideTypingIndicator();
-    console.error(error);
-  }
-});
+  });
+}
 
 function appendMessage(sender, text) {
+  if (!chatBox) return;
   const msg = document.createElement('div');
   msg.classList.add('message', sender);
 
@@ -113,6 +128,7 @@ function appendMessage(sender, text) {
 }
 
 function showTypingIndicator() {
+  if (!chatBox) return;
   // Cek jika indikator sudah ada, jangan tambahkan lagi
   if (document.getElementById('typing-indicator')) return;
 
@@ -133,12 +149,15 @@ function hideTypingIndicator() {
 
 // Efek fokus saat tombol CTA "Try it now" diklik
 const startChatBtn = document.getElementById('start-chat-btn');
-if (startChatBtn) {
+if (startChatBtn && input) {
   startChatBtn.addEventListener('click', () => {
     input.focus();
-    document.getElementById('chat-container').style.transform = 'scale(1.02)';
-    setTimeout(() => {
-      document.getElementById('chat-container').style.transform = 'scale(1)';
-    }, 200);
+    const chatContainer = document.getElementById('chat-container');
+    if (chatContainer) {
+      chatContainer.style.transform = 'scale(1.02)';
+      setTimeout(() => {
+        chatContainer.style.transform = 'scale(1)';
+      }, 200);
+    }
   });
 }
