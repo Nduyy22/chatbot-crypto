@@ -1,7 +1,6 @@
-import { DynamicRetrievalConfigMode, GoogleGenAI } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import'dotenv/config'
 import express from "express";
-import fs from 'fs';
 import multer from 'multer';
 import cors from 'cors';
 
@@ -127,16 +126,10 @@ Aturan utama:
 });
 
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`)
+  })
+}
 
-// async function main() {
-//   const response = await ai.models.generateContent({
-//     model: "gemini-2.5-flash-lite",
-//     contents: "jadi sekarang indoensia negara terbesar ke berapa?",
-//   });
-//   console.log(response.text);
-// }
-
-// main
+export { app, ai };
